@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Pagamento</title>
+
+  <style>
+    body{
+      font-family: Arial;
+      text-align:center;
+      margin-top:100px;
+      background:#f2f2f2;
+    }
+
+    .box{
+      background:white;
+      width:350px;
+      margin:auto;
+      padding:30px;
+      border-radius:15px;
+      box-shadow:0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h1{
+      color:#333;
+    }
+
+    h2{
+      color:green;
+      font-size:40px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+
+  <h1 id="texto">Carregando...</h1>
+
+  <h2 id="valor"></h2>
+
+</div>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+
+const texto = params.get("texto") || "Sem texto";
+
+const valor = params.get("valor") || "0,00";
+
+document.getElementById("texto").innerText = texto;
+
+document.getElementById("valor").innerText =
+  "R$ " + valor;
+
+</script>
+
+</body>
+</html>
